@@ -1,0 +1,35 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity Nbits_8to1_mux is
+    generic ( N : integer := 4 );
+    port (
+        d0, d1, d2, d3, d4, d5, d6, d7 : in std_logic_vector(N-1 downto 0);
+        sel : in  std_logic_vector(2 downto 0);
+        y   : out std_logic_vector(N-1 downto 0)
+    );
+end entity;
+
+architecture structural of Nbits_8to1_mux is
+    component mux_8to1 is
+        port (
+            d   : in  std_logic_vector(7 downto 0);
+            sel : in  std_logic_vector(2 downto 0);
+            y   : out std_logic
+        );
+    end component;
+begin
+    GEN_N: for i in 0 to N-1 generate
+        signal bit_bundle : std_logic_vector(7 downto 0);
+    begin
+        -- Map the i-th bit of every input into a 8-bit vector
+        bit_bundle <= d7(i) & d6(i) & d5(i) & d4(i) & d3(i) & d2(i) & d1(i) & d0(i);
+
+        -- Use the 1-bit mux for this specific bit position
+        BIT_MUX: mux_8to1 port map(
+            d   => bit_bundle,
+            sel => sel,
+            y   => y(i)
+        );
+    end generate;
+end architecture;

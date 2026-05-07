@@ -1,0 +1,39 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity Hazard_Detection_Unit is
+    port (
+        ID_EX_MemRead : in std_logic;
+        ID_EX_RegisterRt : in std_logic_vector(4 downto 0);
+        IF_ID_RegisterRs : in std_logic_vector(4 downto 0);
+        IF_ID_RegisterRt : in std_logic_vector(4 downto 0);
+        
+        -- Outputs to control the pipeline
+        PCWrite       : out std_logic;
+        IF_ID_Write   : out std_logic;
+        MuxControl    : out std_logic  -- 0 = Normal, 1 = Bubble (NOP)
+    );
+end entity;
+
+architecture behavioral of Hazard_Detection_Unit is
+begin
+    process(all)
+    begin
+        -- Default: Let the pipeline flow
+        PCWrite <= '1';
+        IF_ID_Write <= '1';
+        MuxControl <= '0';
+
+        -- Load-Use Hazard Detection
+        if (ID_EX_MemRead = '1') then
+            if (ID_EX_RegisterRt = IF_ID_RegisterRs or 
+                ID_EX_RegisterRt = IF_ID_RegisterRt) then
+                
+                -- Stall the pipeline
+                PCWrite <= '0';
+                IF_ID_Write <= '0';
+                MuxControl <= '1'; -- Inject a Bubble
+            end if;
+        end if;
+    end process;
+end architecture;

@@ -1,0 +1,4 @@
+library verilog;
+use verilog.vl_types.all;
+entity Nbits_left_shift_register_X_steps_vlg_vec_tst is
+end Nbits_left_shift_register_X_steps_vlg_vec_tst;

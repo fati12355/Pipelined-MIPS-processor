@@ -1,0 +1,29 @@
+|Hazard_Detection_Unit
+ID_EX_MemRead => process_0~1.IN1
+ID_EX_RegisterRt[0] => Equal0.IN4
+ID_EX_RegisterRt[0] => Equal1.IN4
+ID_EX_RegisterRt[1] => Equal0.IN3
+ID_EX_RegisterRt[1] => Equal1.IN3
+ID_EX_RegisterRt[2] => Equal0.IN2
+ID_EX_RegisterRt[2] => Equal1.IN2
+ID_EX_RegisterRt[3] => Equal0.IN1
+ID_EX_RegisterRt[3] => Equal1.IN1
+ID_EX_RegisterRt[4] => Equal0.IN0
+ID_EX_RegisterRt[4] => Equal1.IN0
+IF_ID_RegisterRs[0] => Equal0.IN9
+IF_ID_RegisterRs[1] => Equal0.IN8
+IF_ID_RegisterRs[2] => Equal0.IN7
+IF_ID_RegisterRs[3] => Equal0.IN6
+IF_ID_RegisterRs[4] => Equal0.IN5
+IF_ID_RegisterRt[0] => Equal1.IN9
+IF_ID_RegisterRt[1] => Equal1.IN8
+IF_ID_RegisterRt[2] => Equal1.IN7
+IF_ID_RegisterRt[3] => Equal1.IN6
+IF_ID_RegisterRt[4] => Equal1.IN5
+Branch_Taken => IF_ID_Flush.DATAIN
+PC_Write <= process_0~1.DB_MAX_OUTPUT_PORT_TYPE
+IF_ID_Write <= process_0~1.DB_MAX_OUTPUT_PORT_TYPE
+IF_ID_Flush <= Branch_Taken.DB_MAX_OUTPUT_PORT_TYPE
+Control_Sel <= process_0~1.DB_MAX_OUTPUT_PORT_TYPE
+
+

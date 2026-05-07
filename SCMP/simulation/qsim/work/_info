@@ -1,0 +1,85 @@
+m255
+K3
+13
+cModel Technology
+Z0 dH:\fabdo006\SCMP\simulation\qsim
+vNbits_left_shift_register_X_steps
+Z1 I`>JC3:bckIh]Q0N4SlM<[3
+Z2 V6kO@`IdWd_kncgiZJJmS@1
+Z3 dH:\fabdo006\SCMP\simulation\qsim
+Z4 w1773778423
+Z5 8single_cycle_mips_proc.vo
+Z6 Fsingle_cycle_mips_proc.vo
+L0 31
+Z7 OV;L;10.1d;51
+r1
+31
+Z8 o-work work -O0
+Z9 n@nbits_left_shift_register_@x_steps
+!i10b 1
+Z10 !s100 innP9MXSC>58gKjRLzo041
+!s85 0
+Z11 !s108 1773778425.686000
+Z12 !s107 single_cycle_mips_proc.vo|
+Z13 !s90 -work|work|single_cycle_mips_proc.vo|
+!s101 -O0
+vNbits_left_shift_register_X_steps_vlg_check_tst
+!i10b 1
+!s100 bK0dXd;F12E@ZkE7dQJ>>3
+ID?K9m<mPlb8jRX7?o8SUO1
+V2@GHk]^_Cf<SoL3Q162:[2
+R3
+Z14 w1773778422
+Z15 8single_cycle_mips_proc.vt
+Z16 Fsingle_cycle_mips_proc.vt
+L0 65
+R7
+r1
+!s85 0
+31
+Z17 !s108 1773778426.066000
+Z18 !s107 single_cycle_mips_proc.vt|
+Z19 !s90 -work|work|single_cycle_mips_proc.vt|
+!s101 -O0
+R8
+n@nbits_left_shift_register_@x_steps_vlg_check_tst
+vNbits_left_shift_register_X_steps_vlg_sample_tst
+!i10b 1
+!s100 bcDTNZ14Kmk@[HkZ2@WaZ0
+IF3GZd[f:HN9YT3]O`GN4Y3
+V8YVzMbNhU2fgPAWLYLbj23
+R3
+R14
+R15
+R16
+L0 29
+R7
+r1
+!s85 0
+31
+R17
+R18
+R19
+!s101 -O0
+R8
+n@nbits_left_shift_register_@x_steps_vlg_sample_tst
+vNbits_left_shift_register_X_steps_vlg_vec_tst
+!i10b 1
+!s100 9f@EAQegV95_``72<:;>g3
+IfXicKOo4Ma9Y@>9Q28AbM3
+V@Pc<z=H;ZXjANLXcH:OMj1
+R3
+R14
+R15
+R16
+L0 312
+R7
+r1
+!s85 0
+31
+R17
+R18
+R19
+!s101 -O0
+R8
+n@nbits_left_shift_register_@x_steps_vlg_vec_tst

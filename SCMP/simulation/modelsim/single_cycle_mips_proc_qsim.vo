@@ -1,0 +1,469 @@
+// Copyright (C) 1991-2013 Altera Corporation
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, Altera MegaCore Function License 
+// Agreement, or other applicable license agreement, including, 
+// without limitation, that your use is for the sole purpose of 
+// programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the 
+// applicable agreement for further details.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus II 64-Bit"
+// VERSION "Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
+
+// DATE "04/08/2026 13:34:00"
+
+// 
+// Device: Altera EP3C5F256C6 Package FBGA256
+// 
+
+// 
+// This Verilog file should be used for ModelSim-Altera (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module Hazard_Detection_Unit (
+	ID_EX_MemRead,
+	ID_EX_RegisterRt,
+	IF_ID_RegisterRs,
+	IF_ID_RegisterRt,
+	Branch_Taken,
+	PC_Write,
+	IF_ID_Write,
+	IF_ID_Flush,
+	Control_Sel);
+input 	ID_EX_MemRead;
+input 	[4:0] ID_EX_RegisterRt;
+input 	[4:0] IF_ID_RegisterRs;
+input 	[4:0] IF_ID_RegisterRt;
+input 	Branch_Taken;
+output 	PC_Write;
+output 	IF_ID_Write;
+output 	IF_ID_Flush;
+output 	Control_Sel;
+
+// Design Ports Information
+// PC_Write	=>  Location: PIN_K10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_Write	=>  Location: PIN_N2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_Flush	=>  Location: PIN_A8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// Control_Sel	=>  Location: PIN_R7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ID_EX_RegisterRt[0]	=>  Location: PIN_M2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ID_EX_RegisterRt[1]	=>  Location: PIN_M1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRs[1]	=>  Location: PIN_G2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRs[0]	=>  Location: PIN_L1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRt[1]	=>  Location: PIN_L3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRt[0]	=>  Location: PIN_J2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ID_EX_MemRead	=>  Location: PIN_R1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ID_EX_RegisterRt[2]	=>  Location: PIN_K2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ID_EX_RegisterRt[3]	=>  Location: PIN_K6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRt[3]	=>  Location: PIN_N3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRt[2]	=>  Location: PIN_J1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ID_EX_RegisterRt[4]	=>  Location: PIN_L6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRt[4]	=>  Location: PIN_N1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRs[3]	=>  Location: PIN_K1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRs[2]	=>  Location: PIN_C3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// IF_ID_RegisterRs[4]	=>  Location: PIN_L2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// Branch_Taken	=>  Location: PIN_A9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+wire \IF_ID_RegisterRs[0]~input_o ;
+wire \IF_ID_RegisterRt[1]~input_o ;
+wire \ID_EX_RegisterRt[2]~input_o ;
+wire \IF_ID_RegisterRt[4]~input_o ;
+wire \IF_ID_RegisterRs[4]~input_o ;
+wire \PC_Write~output_o ;
+wire \IF_ID_Write~output_o ;
+wire \IF_ID_Flush~output_o ;
+wire \Control_Sel~output_o ;
+wire \ID_EX_MemRead~input_o ;
+wire \ID_EX_RegisterRt[4]~input_o ;
+wire \ID_EX_RegisterRt[3]~input_o ;
+wire \IF_ID_RegisterRt[2]~input_o ;
+wire \IF_ID_RegisterRt[3]~input_o ;
+wire \process_0~2_combout ;
+wire \process_0~3_combout ;
+wire \IF_ID_RegisterRs[1]~input_o ;
+wire \ID_EX_RegisterRt[1]~input_o ;
+wire \ID_EX_RegisterRt[0]~input_o ;
+wire \process_0~0_combout ;
+wire \IF_ID_RegisterRs[3]~input_o ;
+wire \IF_ID_RegisterRs[2]~input_o ;
+wire \process_0~4_combout ;
+wire \process_0~5_combout ;
+wire \IF_ID_RegisterRt[0]~input_o ;
+wire \process_0~1_combout ;
+wire \process_0~6_combout ;
+wire \Branch_Taken~input_o ;
+
+
+// Location: IOIBUF_X0_Y8_N22
+cycloneiii_io_ibuf \IF_ID_RegisterRs[0]~input (
+	.i(IF_ID_RegisterRs[0]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRs[0]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRs[0]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRs[0]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y7_N1
+cycloneiii_io_ibuf \IF_ID_RegisterRt[1]~input (
+	.i(IF_ID_RegisterRt[1]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRt[1]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRt[1]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRt[1]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y8_N1
+cycloneiii_io_ibuf \ID_EX_RegisterRt[2]~input (
+	.i(ID_EX_RegisterRt[2]),
+	.ibar(gnd),
+	.o(\ID_EX_RegisterRt[2]~input_o ));
+// synopsys translate_off
+defparam \ID_EX_RegisterRt[2]~input .bus_hold = "false";
+defparam \ID_EX_RegisterRt[2]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y7_N22
+cycloneiii_io_ibuf \IF_ID_RegisterRt[4]~input (
+	.i(IF_ID_RegisterRt[4]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRt[4]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRt[4]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRt[4]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y8_N15
+cycloneiii_io_ibuf \IF_ID_RegisterRs[4]~input (
+	.i(IF_ID_RegisterRs[4]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRs[4]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRs[4]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRs[4]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOOBUF_X25_Y0_N16
+cycloneiii_io_obuf \PC_Write~output (
+	.i(!\process_0~6_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\PC_Write~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \PC_Write~output .bus_hold = "false";
+defparam \PC_Write~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y7_N16
+cycloneiii_io_obuf \IF_ID_Write~output (
+	.i(!\process_0~6_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\IF_ID_Write~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \IF_ID_Write~output .bus_hold = "false";
+defparam \IF_ID_Write~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X16_Y24_N16
+cycloneiii_io_obuf \IF_ID_Flush~output (
+	.i(\Branch_Taken~input_o ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\IF_ID_Flush~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \IF_ID_Flush~output .bus_hold = "false";
+defparam \IF_ID_Flush~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X11_Y0_N2
+cycloneiii_io_obuf \Control_Sel~output (
+	.i(\process_0~6_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\Control_Sel~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \Control_Sel~output .bus_hold = "false";
+defparam \Control_Sel~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y5_N22
+cycloneiii_io_ibuf \ID_EX_MemRead~input (
+	.i(ID_EX_MemRead),
+	.ibar(gnd),
+	.o(\ID_EX_MemRead~input_o ));
+// synopsys translate_off
+defparam \ID_EX_MemRead~input .bus_hold = "false";
+defparam \ID_EX_MemRead~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y9_N8
+cycloneiii_io_ibuf \ID_EX_RegisterRt[4]~input (
+	.i(ID_EX_RegisterRt[4]),
+	.ibar(gnd),
+	.o(\ID_EX_RegisterRt[4]~input_o ));
+// synopsys translate_off
+defparam \ID_EX_RegisterRt[4]~input .bus_hold = "false";
+defparam \ID_EX_RegisterRt[4]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y9_N1
+cycloneiii_io_ibuf \ID_EX_RegisterRt[3]~input (
+	.i(ID_EX_RegisterRt[3]),
+	.ibar(gnd),
+	.o(\ID_EX_RegisterRt[3]~input_o ));
+// synopsys translate_off
+defparam \ID_EX_RegisterRt[3]~input .bus_hold = "false";
+defparam \ID_EX_RegisterRt[3]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y10_N15
+cycloneiii_io_ibuf \IF_ID_RegisterRt[2]~input (
+	.i(IF_ID_RegisterRt[2]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRt[2]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRt[2]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRt[2]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X1_Y0_N22
+cycloneiii_io_ibuf \IF_ID_RegisterRt[3]~input (
+	.i(IF_ID_RegisterRt[3]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRt[3]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRt[3]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRt[3]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N12
+cycloneiii_lcell_comb \process_0~2 (
+// Equation(s):
+// \process_0~2_combout  = (\ID_EX_RegisterRt[2]~input_o  & (\IF_ID_RegisterRt[2]~input_o  & (\ID_EX_RegisterRt[3]~input_o  $ (!\IF_ID_RegisterRt[3]~input_o )))) # (!\ID_EX_RegisterRt[2]~input_o  & (!\IF_ID_RegisterRt[2]~input_o  & 
+// (\ID_EX_RegisterRt[3]~input_o  $ (!\IF_ID_RegisterRt[3]~input_o ))))
+
+	.dataa(\ID_EX_RegisterRt[2]~input_o ),
+	.datab(\ID_EX_RegisterRt[3]~input_o ),
+	.datac(\IF_ID_RegisterRt[2]~input_o ),
+	.datad(\IF_ID_RegisterRt[3]~input_o ),
+	.cin(gnd),
+	.combout(\process_0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~2 .lut_mask = 16'h8421;
+defparam \process_0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N6
+cycloneiii_lcell_comb \process_0~3 (
+// Equation(s):
+// \process_0~3_combout  = (\ID_EX_MemRead~input_o  & (\process_0~2_combout  & (\IF_ID_RegisterRt[4]~input_o  $ (!\ID_EX_RegisterRt[4]~input_o ))))
+
+	.dataa(\IF_ID_RegisterRt[4]~input_o ),
+	.datab(\ID_EX_MemRead~input_o ),
+	.datac(\ID_EX_RegisterRt[4]~input_o ),
+	.datad(\process_0~2_combout ),
+	.cin(gnd),
+	.combout(\process_0~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~3 .lut_mask = 16'h8400;
+defparam \process_0~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y18_N15
+cycloneiii_io_ibuf \IF_ID_RegisterRs[1]~input (
+	.i(IF_ID_RegisterRs[1]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRs[1]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRs[1]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRs[1]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y11_N22
+cycloneiii_io_ibuf \ID_EX_RegisterRt[1]~input (
+	.i(ID_EX_RegisterRt[1]),
+	.ibar(gnd),
+	.o(\ID_EX_RegisterRt[1]~input_o ));
+// synopsys translate_off
+defparam \ID_EX_RegisterRt[1]~input .bus_hold = "false";
+defparam \ID_EX_RegisterRt[1]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y11_N15
+cycloneiii_io_ibuf \ID_EX_RegisterRt[0]~input (
+	.i(ID_EX_RegisterRt[0]),
+	.ibar(gnd),
+	.o(\ID_EX_RegisterRt[0]~input_o ));
+// synopsys translate_off
+defparam \ID_EX_RegisterRt[0]~input .bus_hold = "false";
+defparam \ID_EX_RegisterRt[0]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N24
+cycloneiii_lcell_comb \process_0~0 (
+// Equation(s):
+// \process_0~0_combout  = (\IF_ID_RegisterRs[0]~input_o  & (\ID_EX_RegisterRt[0]~input_o  & (\IF_ID_RegisterRs[1]~input_o  $ (!\ID_EX_RegisterRt[1]~input_o )))) # (!\IF_ID_RegisterRs[0]~input_o  & (!\ID_EX_RegisterRt[0]~input_o  & 
+// (\IF_ID_RegisterRs[1]~input_o  $ (!\ID_EX_RegisterRt[1]~input_o ))))
+
+	.dataa(\IF_ID_RegisterRs[0]~input_o ),
+	.datab(\IF_ID_RegisterRs[1]~input_o ),
+	.datac(\ID_EX_RegisterRt[1]~input_o ),
+	.datad(\ID_EX_RegisterRt[0]~input_o ),
+	.cin(gnd),
+	.combout(\process_0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~0 .lut_mask = 16'h8241;
+defparam \process_0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y8_N8
+cycloneiii_io_ibuf \IF_ID_RegisterRs[3]~input (
+	.i(IF_ID_RegisterRs[3]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRs[3]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRs[3]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRs[3]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: IOIBUF_X1_Y24_N1
+cycloneiii_io_ibuf \IF_ID_RegisterRs[2]~input (
+	.i(IF_ID_RegisterRs[2]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRs[2]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRs[2]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRs[2]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N0
+cycloneiii_lcell_comb \process_0~4 (
+// Equation(s):
+// \process_0~4_combout  = (\ID_EX_RegisterRt[2]~input_o  & (\IF_ID_RegisterRs[2]~input_o  & (\IF_ID_RegisterRs[3]~input_o  $ (!\ID_EX_RegisterRt[3]~input_o )))) # (!\ID_EX_RegisterRt[2]~input_o  & (!\IF_ID_RegisterRs[2]~input_o  & 
+// (\IF_ID_RegisterRs[3]~input_o  $ (!\ID_EX_RegisterRt[3]~input_o ))))
+
+	.dataa(\ID_EX_RegisterRt[2]~input_o ),
+	.datab(\IF_ID_RegisterRs[3]~input_o ),
+	.datac(\IF_ID_RegisterRs[2]~input_o ),
+	.datad(\ID_EX_RegisterRt[3]~input_o ),
+	.cin(gnd),
+	.combout(\process_0~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~4 .lut_mask = 16'h8421;
+defparam \process_0~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N26
+cycloneiii_lcell_comb \process_0~5 (
+// Equation(s):
+// \process_0~5_combout  = (\ID_EX_MemRead~input_o  & (\process_0~4_combout  & (\IF_ID_RegisterRs[4]~input_o  $ (!\ID_EX_RegisterRt[4]~input_o ))))
+
+	.dataa(\IF_ID_RegisterRs[4]~input_o ),
+	.datab(\ID_EX_MemRead~input_o ),
+	.datac(\ID_EX_RegisterRt[4]~input_o ),
+	.datad(\process_0~4_combout ),
+	.cin(gnd),
+	.combout(\process_0~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~5 .lut_mask = 16'h8400;
+defparam \process_0~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y10_N1
+cycloneiii_io_ibuf \IF_ID_RegisterRt[0]~input (
+	.i(IF_ID_RegisterRt[0]),
+	.ibar(gnd),
+	.o(\IF_ID_RegisterRt[0]~input_o ));
+// synopsys translate_off
+defparam \IF_ID_RegisterRt[0]~input .bus_hold = "false";
+defparam \IF_ID_RegisterRt[0]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N2
+cycloneiii_lcell_comb \process_0~1 (
+// Equation(s):
+// \process_0~1_combout  = (\IF_ID_RegisterRt[1]~input_o  & (\ID_EX_RegisterRt[1]~input_o  & (\IF_ID_RegisterRt[0]~input_o  $ (!\ID_EX_RegisterRt[0]~input_o )))) # (!\IF_ID_RegisterRt[1]~input_o  & (!\ID_EX_RegisterRt[1]~input_o  & 
+// (\IF_ID_RegisterRt[0]~input_o  $ (!\ID_EX_RegisterRt[0]~input_o ))))
+
+	.dataa(\IF_ID_RegisterRt[1]~input_o ),
+	.datab(\IF_ID_RegisterRt[0]~input_o ),
+	.datac(\ID_EX_RegisterRt[1]~input_o ),
+	.datad(\ID_EX_RegisterRt[0]~input_o ),
+	.cin(gnd),
+	.combout(\process_0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~1 .lut_mask = 16'h8421;
+defparam \process_0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y9_N4
+cycloneiii_lcell_comb \process_0~6 (
+// Equation(s):
+// \process_0~6_combout  = (\process_0~3_combout  & ((\process_0~1_combout ) # ((\process_0~0_combout  & \process_0~5_combout )))) # (!\process_0~3_combout  & (\process_0~0_combout  & (\process_0~5_combout )))
+
+	.dataa(\process_0~3_combout ),
+	.datab(\process_0~0_combout ),
+	.datac(\process_0~5_combout ),
+	.datad(\process_0~1_combout ),
+	.cin(gnd),
+	.combout(\process_0~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \process_0~6 .lut_mask = 16'hEAC0;
+defparam \process_0~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X16_Y24_N1
+cycloneiii_io_ibuf \Branch_Taken~input (
+	.i(Branch_Taken),
+	.ibar(gnd),
+	.o(\Branch_Taken~input_o ));
+// synopsys translate_off
+defparam \Branch_Taken~input .bus_hold = "false";
+defparam \Branch_Taken~input .simulate_z_as = "z";
+// synopsys translate_on
+
+assign PC_Write = \PC_Write~output_o ;
+
+assign IF_ID_Write = \IF_ID_Write~output_o ;
+
+assign IF_ID_Flush = \IF_ID_Flush~output_o ;
+
+assign Control_Sel = \Control_Sel~output_o ;
+
+endmodule
